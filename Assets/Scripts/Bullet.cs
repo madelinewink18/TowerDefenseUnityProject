@@ -8,7 +8,7 @@ public class Bullet : MonoBehaviour {
 
 	public float speed = 70f;
 
-	public int damage = 50;
+	public float damage = 10f;
 
 	public float explosionRadius = 0f;
 	public GameObject impactEffect;
@@ -54,15 +54,13 @@ public class Bullet : MonoBehaviour {
 			Damage(target);
 		}
 
-		Destroy(gameObject);
-
 		Enemy e = target.GetComponent<Enemy>();
     	if (e != null)
     	{
         	if (isFreezeBullet)
             	e.ApplySlow(0.5f, 2f); // 50% slower for 2 seconds
         	else
-            	e.TakeDamage(damage);
+            	e.TakeDamage((int)damage);
     	}
 
     	Destroy(gameObject);
@@ -86,7 +84,7 @@ public class Bullet : MonoBehaviour {
 
 		if (e != null)
 		{
-			e.TakeDamage(damage);
+			e.TakeDamage((int)damage);
 		}
 	}
 

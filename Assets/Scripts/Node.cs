@@ -61,13 +61,21 @@ public class Node : MonoBehaviour {
 
 		GameObject _turret = (GameObject)Instantiate(blueprint.prefab, GetBuildPosition(), Quaternion.identity);
 		turret = _turret;
-
+		
+		// 🔁 Update buffs for all towers after building a new one
+		foreach (Turret t in FindObjectsOfType<Turret>())
+		{
+			t.Invoke("UpdateNearbyTowers", 0f);
+		}
+		
 		turretBlueprint = blueprint;
 
 		GameObject effect = (GameObject)Instantiate(buildManager.buildEffect, GetBuildPosition(), Quaternion.identity);
 		Destroy(effect, 5f);
 
 		Debug.Log("Turret build!");
+		
+
 	}
 
 	public void UpgradeTurret ()
