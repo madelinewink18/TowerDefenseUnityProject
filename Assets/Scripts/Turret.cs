@@ -36,8 +36,11 @@ public class Turret : MonoBehaviour
 
 	[Header("Base Stats")] public float baseDamage = 10f;
 	public float baseFireRate = 1f;
-	public float buffRadius = 5f;
+	public float buffRadius = 15f;
 
+	[Header("Visual Buff Indicator")]
+	public ParticleSystem buffParticles;
+	
 	[HideInInspector] public float currentDamage;
 	[HideInInspector] public float currentFireRate;
 
@@ -62,7 +65,7 @@ public class Turret : MonoBehaviour
 				nearbyTowers.Add(t);
 			}
 		}
-
+ 		Debug.Log($"{towerType} tower found {nearbyTowers.Count} nearby towers");
 		ApplyBuffs();
 	}
 
@@ -72,26 +75,53 @@ public class Turret : MonoBehaviour
 		currentDamage = baseDamage;
 		currentFireRate = baseFireRate;
 
+		Color buffColor = Color.white;
+		bool hasBuff = false;
+
 		foreach (Turret t in nearbyTowers)
 		{
 			// 🔹 Basic buffs
 			if (t.towerType == TowerType.Supply)
-				currentFireRate *= 1.1f; // +10% fire rate
-			if (t.towerType == TowerType.Damage)
-				currentDamage *= 1.1f; // +10% damage
-
-			// 🔹 Pair bonuses
-			if ((towerType == TowerType.Medical && t.towerType == TowerType.Money) ||
-			    (towerType == TowerType.Money && t.towerType == TowerType.Medical))
 			{
-				// GameManager.instance.AddMoney(5); // “Healthy Profits” synergy
+				currentFireRate *= 1.2f;
+				buffColor = Color.cyan;
+				hasBuff = true;
+			}
+			if (t.towerType == TowerType.Damage)
+			{
+				currentDamage *= 1.2f;
+				buffColor = Color.red;
+				hasBuff = true;
+			}
+			if (t.towerType == TowerType.Money)
+			{
+				buffColor = Color.yellow;
+				hasBuff = true;
+			}
+			if (t.towerType == TowerType.Medical)
+			{
+				buffColor = Color.green;
+				hasBuff = true;
 			}
 
+			// 🔹 Pair bonuses
 			if ((towerType == TowerType.Damage && t.towerType == TowerType.Supply) ||
 			    (towerType == TowerType.Supply && t.towerType == TowerType.Damage))
 			{
-				currentFireRate *= 1.15f; // “Efficient Fire Support” synergy
+				currentFireRate *= 1.25f; // Efficient Fire Support synergy
 			}
+		}
+
+		// 🔹 Handle particle effects
+		if (buffParticles != null)
+		{
+			var main = buffParticles.main;
+			main.startColor = hasBuff ? buffColor : Color.white;
+
+			if (hasBuff && !buffParticles.isPlaying)
+				buffParticles.Play();
+			else if (!hasBuff && buffParticles.isPlaying)
+				buffParticles.Stop();
 		}
 	}
 
@@ -210,6 +240,9 @@ public class Turret : MonoBehaviour
 	{
 		Gizmos.color = Color.red;
 		Gizmos.DrawWireSphere(transform.position, range);
+		
+		Gizmos.color = Color.cyan;
+		Gizmos.DrawWireSphere(transform.position, buffRadius);
 	}
 
 	void OnGUI()

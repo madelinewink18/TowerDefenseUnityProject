@@ -1,11 +1,12 @@
 using UnityEngine;
 
-public class Shop : MonoBehaviour {
+public class Shop : MonoBehaviour 
+{
 
-	public TurretBlueprint standardTurret;
-	public TurretBlueprint missileLauncher;
-	public TurretBlueprint laserBeamer;
-	public TurretBlueprint freezeTower;
+	public TurretBlueprint damageTurret;
+	public TurretBlueprint moneyTurret;
+	public TurretBlueprint supplyTurret;
+	public TurretBlueprint medicalTurret;
 
 	BuildManager buildManager;
 
@@ -14,27 +15,27 @@ public class Shop : MonoBehaviour {
 		buildManager = BuildManager.instance;
 	}
 
-	public void SelectStandardTurret ()
+	public void SelectStandardTurret()
 	{
-		Debug.Log("Standard Turret Selected");
-		buildManager.SelectTurretToBuild(standardTurret);
+		Debug.Log("Damage Turret Selected");
+		buildManager.SelectTurretToBuild(damageTurret);
 	}
 
 	public void SelectMissileLauncher()
 	{
-		Debug.Log("Missile Launcher Selected");
-		buildManager.SelectTurretToBuild(missileLauncher);
+		Debug.Log("Money Tower Selected");
+		buildManager.SelectTurretToBuild(moneyTurret);
 	}
 
 	public void SelectLaserBeamer()
 	{
-		Debug.Log("Laser Beamer Selected");
-		buildManager.SelectTurretToBuild(laserBeamer);
+		Debug.Log("Supply Tower Selected");
+		buildManager.SelectTurretToBuild(supplyTurret);
 	}
 	
-	public void SelectFreezeTower()
+	public void SelectStandardTurret1()
 	{
-    	Debug.Log("Freeze Tower Selected");
-    	buildManager.SelectTurretToBuild(freezeTower);
+    	Debug.Log("Medical Tower Selected");
+    	buildManager.SelectTurretToBuild(medicalTurret);
 	}
 }
