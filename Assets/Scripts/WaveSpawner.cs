@@ -19,6 +19,14 @@ public class WaveSpawner : MonoBehaviour {
 
 	private int waveIndex = 0;
 
+	void Start()
+	{
+    	EnemiesAlive = 0;      // reset static count
+    	waveIndex = 0;         // start from first wave
+    	countdown = 2f;        // or whatever you want the initial countdown to be
+    	enabled = true;        // just in case it was disabled at the end of a run
+	}
+
 	void Update ()
 	{
 		if (EnemiesAlive > 0)
@@ -30,6 +38,7 @@ public class WaveSpawner : MonoBehaviour {
 		{
 			gameManager.WinLevel();
 			this.enabled = false;
+			return;
 		}
 
 		if (countdown <= 0f)

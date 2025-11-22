@@ -32,9 +32,10 @@ public class PauseMenu : MonoBehaviour {
 
 	public void Retry ()
 	{
-		Toggle();
+		Time.timeScale = 1f;                  // if you pause using timeScale = 0
+		WaveSpawner.EnemiesAlive = 0;         // belt-and-suspenders reset
 		sceneFader.FadeTo(SceneManager.GetActiveScene().name);
-    }
+	}
 
 	public void Menu ()
 	{

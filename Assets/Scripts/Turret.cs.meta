@@ -1,10 +1,17 @@
 fileFormatVersion: 2
 guid: 89e58e17ccca86642a73d908b186c94d
-timeCreated: 1469103277
-licenseType: Pro
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - bulletPrefab: {fileID: 185070, guid: 085647db17acfbb4292fe73ed9171486, type: 3}
+  - lineRenderer: {instanceID: 0}
+  - impactEffect: {instanceID: 0}
+  - impactLight: {instanceID: 0}
+  - partToRotate: {instanceID: 0}
+  - firePoint: {instanceID: 0}
+  - buffParticles: {fileID: 8772216461237502538, guid: 2acf160c4efed1a47868a5f22f06b8c7,
+      type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
